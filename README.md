@@ -31,9 +31,8 @@ base URL.
 
 ```sh
 go build -o lazymender .
-# or
-go install github.com/scarydemon/lazymender@latest
 ```
+or install the binary from the releases in this repo
 
 ## Configuration
 
