@@ -1,0 +1,43 @@
+# lazymender provisioning profiles for the Sequential Deploy wizard.
+#
+# Profiles live in a dedicated profiles.toml next to your config.toml:
+#
+#   ~/.config/lazymender/profiles.toml
+#
+# You can create and delete profiles from the Sequential tab (press 'n' to add
+# a new one, 'x' to delete the highlighted one), or edit this file by hand.
+#
+# Each [[profiles]] block is one recipe. Selecting a device (press 's' on the
+# Devices screen) and a profile runs, in order:
+#   1. precheck  - the device must already be accepted
+#   2. configure - push the [profiles.config] key/values, wait until applied
+#   3. deploy    - deploy 'artifact_name', wait until the device succeeds
+#
+# Rules:
+#   - name           required, must be unique
+#   - artifact_name  required, must EXACTLY match a release/artifact name in
+#                    Mender (case-sensitive; check the Artifacts tab)
+#   - [profiles.config]  optional; an empty/absent table skips the config step
+
+# A full bootstrap: set device configuration, then deploy the docker app.
+[[profiles]]
+name = "robot-bootstrap"
+artifact_name = "docker-app-v1.4"
+[profiles.config]
+timezone = "Europe/Amsterdam"
+fleet_id = "north-1"
+log_level = "info"
+
+# Deploy only, no configuration step (note the empty config table).
+[[profiles]]
+name = "os-only"
+artifact_name = "robot-os-v2.3"
+[profiles.config]
+
+# Another fleet/site example.
+[[profiles]]
+name = "robot-bootstrap-south"
+artifact_name = "docker-app-v1.4"
+[profiles.config]
+timezone = "Europe/Madrid"
+fleet_id = "south-2"

@@ -1,0 +1,30 @@
+# lazymender example configuration
+#
+# Copy this file to your config location and edit it:
+#
+#   mkdir -p ~/.config/lazymender
+#   cp config.example.toml ~/.config/lazymender/config.toml
+#
+# Then fill in your Personal Access Token.
+# (server_url and pat can also be supplied via the MENDER_SERVER_URL and
+#  MENDER_PAT environment variables, which override the values here.)
+
+# Mender server base URL. Use https://hosted.mender.io for Hosted Mender,
+# or your own URL for a self-hosted server.
+server_url = "https://hosted.mender.io"
+
+# Personal Access Token. Create one in the Mender UI under:
+#   Settings -> My organization -> Personal access tokens
+pat = "paste-your-personal-access-token-here"
+
+# ---------------------------------------------------------------------------
+# Provisioning profiles for the Sequential Deploy wizard are NOT stored here.
+# They live in a dedicated profiles.toml next to this file:
+#
+#   ~/.config/lazymender/profiles.toml
+#
+# Create and delete them from the Sequential tab (n = new, x = delete), or copy
+# profiles.example.toml to get started. Any legacy [[profiles]] left in this
+# file are migrated into profiles.toml automatically on first launch.
+# ---------------------------------------------------------------------------
+

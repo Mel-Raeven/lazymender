@@ -1,0 +1,24 @@
+# Build output (bare binary + cross-platform names like lazymender-linux-amd64)
+/lazymender
+/lazymender-*
+/lazymender.exe
+/dist/
+*.exe
+
+# Local config (keep the *.example.toml files tracked)
+config.toml
+profiles.toml
+
+# Mender artifacts
+*.mender
+
+# Go test / coverage artifacts
+*.test
+*.out
+coverage.txt
+
+# Editor / OS cruft
+.idea/
+.vscode/
+*.swp
+.DS_Store
